@@ -1,0 +1,37 @@
+[package]
+name = "tata-launcher"
+version = "0.1.0"
+description = "Tata Launcher"
+authors = ["Tata Launcher"]
+edition = "2021"
+
+[lib]
+name = "tata_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "multipart", "rustls-tls"] }
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+zip = "2"
+base64 = "0.22"
+md5 = "0.7"
+uuid = { version = "1", features = ["v4"] }
+sysinfo = "0.32"
+dirs = "5"
+anyhow = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

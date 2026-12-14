@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: #0d1017; --fg: #e8ecf4; --panel: rgba(22, 27, 38, 0.55); --line: rgba(160, 185, 255, 0.18); --acc: 96, 165, 250; --field: rgba(0,0,0,.35); --opt: #1b2230; --onacc: #08162e; }
+:root[data-theme="light"] { --bg: #eef1f7; --fg: #1a2233; --panel: rgba(255, 255, 255, 0.6); --line: rgba(40, 70, 140, 0.2); --acc: 37, 99, 235; --field: rgba(255,255,255,.7); --opt: #ffffff; --onacc: #ffffff; }
+html, body, #root { height: 100%; margin: 0; background: var(--bg); color: var(--fg); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+.glass { background: var(--panel); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 32px rgba(0,0,0,.18); }
+.btn { padding: .5rem 1rem; border-radius: 14px; background: rgba(var(--acc),.16); border: 1px solid rgba(var(--acc),.35); transition: all .2s; }
+.btn:hover { background: rgba(var(--acc),.3); transform: translateY(-1px); }
+.btn:disabled { opacity: .5; pointer-events: none; }
+.btn-primary { background: rgb(var(--acc)); color: var(--onacc); font-weight: 700; border: none; }
+.btn-primary:hover { filter: brightness(1.1); }
+.inp { padding: .5rem .75rem; border-radius: 12px; background: var(--field); border: 1px solid var(--line); outline: none; color: inherit; }
+.inp:focus { border-color: rgb(var(--acc)); }
+.inp option { background: var(--opt); color: var(--fg); }
+.page { animation: slideIn .35s ease both; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+.nav { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; border-radius: 14px; width: 100%; transition: all .2s; }
+.nav:hover { background: rgba(var(--acc),.14); }
+.nav.active { background: rgba(var(--acc),.26); box-shadow: inset 3px 0 0 rgb(var(--acc)); }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(var(--acc),.35); border-radius: 8px; }
+input[type=range] { accent-color: rgb(var(--acc)); }
